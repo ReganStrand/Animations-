@@ -5,6 +5,7 @@ catch light one after another. Slow camera push, shallow depth of field.
 
 Usage (headless):
   blender -b -P blender/plate.py -- --out public/plate/ [--frames 1,84,168] [--pct 100] [--samples 48]
+  Faster: --step 2 renders odd frames only; scripts/fill-plate.sh blends the even ones.
 """
 import argparse
 import math
@@ -26,6 +27,8 @@ def parse_args():
     p.add_argument("--width", type=int, default=1280)
     p.add_argument("--height", type=int, default=720)
     p.add_argument("--samples", type=int, default=40)
+    p.add_argument("--start", type=int, default=1, help="first frame of an animation render")
+    p.add_argument("--step", type=int, default=1, help="render every Nth frame (fill the rest with scripts/fill-plate.sh)")
     return p.parse_args(argv)
 
 
@@ -182,6 +185,8 @@ def main():
             bpy.context.scene.render.filepath = f"{args.out.rstrip('/')}/{f:04d}.png"
             bpy.ops.render.render(write_still=True)
     else:
+        s = bpy.context.scene
+        s.frame_start, s.frame_step = args.start, args.step
         bpy.ops.render.render(animation=True)
 
 

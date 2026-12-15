@@ -30,7 +30,9 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "test": "node --test tests/*.test.ts"
+    "test": "node --test tests/*.test.ts",
+    "plate": "blender -b -P blender/plate.py -- --out public/plate/ --samples 48 --step 2 && blender -b -P blender/plate.py -- --out public/plate/ --samples 48 --frames 168 && scripts/fill-plate.sh",
+    "finish": "scripts/finish.sh"
   },
   "allowScripts": {
     "esbuild": false
