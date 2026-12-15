@@ -11,3 +11,9 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+
+// Sandboxed/cloud machines may block Remotion's browser download. If a browser is provided
+// via REMOTION_BROWSER_EXECUTABLE, use it; otherwise Remotion downloads its own as usual.
+if (process.env.REMOTION_BROWSER_EXECUTABLE) {
+  Config.setBrowserExecutable(process.env.REMOTION_BROWSER_EXECUTABLE);
+}
